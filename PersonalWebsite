@@ -1,7 +1,21 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+
+function Card({ className = "", children }) {
+  return <div className={className}>{children}</div>;
+}
+
+function CardContent({ className = "", children }) {
+  return <div className={className}>{children}</div>;
+}
+
+function Button({ className = "", children, ...props }) {
+  return (
+    <button className={className} {...props}>
+      {children}
+    </button>
+  );
+}
 
 const skills = [
   "Python",
@@ -183,7 +197,7 @@ function scrollToProjects() {
   }
 }
 
-export default function PersonalWebsite() {
+export default function App() {
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
       <section className="relative overflow-hidden px-6 py-20 md:px-12 lg:px-24">
@@ -209,8 +223,7 @@ export default function PersonalWebsite() {
               <Button
                 type="button"
                 onClick={scrollToProjects}
-                variant="outline"
-                className="cursor-pointer rounded-2xl border-slate-600 bg-slate-900/40 px-6 text-slate-100 hover:bg-slate-800"
+                className="cursor-pointer rounded-2xl border border-slate-600 bg-slate-900/40 px-6 py-2.5 text-slate-100 hover:bg-slate-800"
               >
                 <span className="mr-2" aria-hidden="true">▣</span> View Projects
               </Button>
@@ -227,7 +240,7 @@ export default function PersonalWebsite() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }}>
-            <Card className="rounded-3xl border-slate-800 bg-slate-900/70 shadow-2xl shadow-cyan-950/30 backdrop-blur">
+            <Card className="rounded-3xl border border-slate-800 bg-slate-900/70 shadow-2xl shadow-cyan-950/30 backdrop-blur">
               <CardContent className="p-8">
                 <div className="mb-6 flex items-center gap-3">
                   <IconBadge label="robotics icon">🤖</IconBadge>
@@ -280,7 +293,7 @@ export default function PersonalWebsite() {
             {experiences.map((item) => (
               <Card
                 key={`${item.role}-${item.org}-${item.time}`}
-                className={`rounded-3xl border-slate-800 bg-slate-900/75 ${item.link ? "transition hover:border-cyan-400/60 hover:bg-slate-900" : ""}`}
+                className={`rounded-3xl border border-slate-800 bg-slate-900/75 ${item.link ? "transition hover:border-cyan-400/60 hover:bg-slate-900" : ""}`}
               >
                 <CardContent className="p-6">
                   <div className="flex flex-col justify-between gap-2 md:flex-row md:items-start">
@@ -324,7 +337,7 @@ export default function PersonalWebsite() {
             {projects.map((project) => (
               <Card
                 key={project.name}
-                className={`rounded-3xl border-slate-800 bg-slate-900/75 transition hover:-translate-y-1 hover:bg-slate-900 ${project.link ? "hover:border-cyan-400/60" : ""}`}
+                className={`rounded-3xl border border-slate-800 bg-slate-900/75 transition hover:-translate-y-1 hover:bg-slate-900 ${project.link ? "hover:border-cyan-400/60" : ""}`}
               >
                 <CardContent className="p-6">
                   <p className="mb-3 text-sm font-medium text-cyan-200">{project.tag}</p>
