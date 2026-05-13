@@ -1,0 +1,364 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+const skills = [
+  "Python",
+  "Java",
+  "C",
+  "MATLAB",
+  "ROS",
+  "OpenCV",
+  "YOLO",
+  "Diffusion Policies",
+  "Embedded Systems",
+  "STM32",
+  "Raspberry Pi",
+  "Control Systems",
+  "Data Analysis",
+  "Technical Writing",
+];
+
+const experiences = [
+  {
+    role: "Research Attachment",
+    org: "National University of Singapore, School of Computing",
+    time: "Sep 2026 – Aug 2027",
+    title: "Computer Vision and Sequential Decision-Making for Embodied AI",
+    points: [
+      "Investigating temporal patterns in videos, including actions and events, to build representations that support downstream decision-making tasks.",
+      "Working with modern vision models and real-world datasets, with extensions toward robotics and embodied settings where perception informs decisions over time.",
+    ],
+  },
+  {
+    role: "Research Intern",
+    org: "Carnegie Mellon University",
+    time: "May 2026 – Aug 2026",
+    title: "Generalizable Door Opening with a Wheelchair-Mounted Robotic Arm",
+    points: [
+      "Working on robotic manipulation, vision-based perception, and sequential decision-making for assistive robotics.",
+    ],
+  },
+  {
+    role: "Academic Service",
+    org: "AAAI 2026 TrustAgent Workshop",
+    time: "2025 – 2026",
+    title: "Peer Reviewer",
+    points: [
+      "Reviewed submissions on trustworthy AI agents, multi-agent reasoning, LLM-based agent behavior, and robustness.",
+      "Provided feedback on methodology, experimental validity, reproducibility, and scientific clarity.",
+    ],
+  },
+  {
+    role: "Research Intern",
+    org: "A*STAR",
+    time: "Jun 2025 – Feb 2026",
+    title: "Multi-Agent Robotics and Temporal Logic",
+    points: [
+      "First author of a paper on LTL-guided diffusion policies for multi-agent robotic manipulation, under review at ICANN 2026.",
+      "Built an end-to-end multi-agent dataset and evaluation pipeline with synchronized trajectories and camera alignment.",
+      "Integrated conditioned diffusion policies with multi-agent motion planning for synchronized, constraint-aware Panda robot control.",
+    ],
+  },
+  {
+    role: "Research Intern",
+    org: "University of Toronto, Civil Engineering",
+    time: "May 2024 – Aug 2024",
+    title: "Causal Analysis for Building Systems",
+    link: "https://hab.civmin.utoronto.ca/projects/development-of-a-causal-inference-framework-for-human-building-interaction-research/",
+    points: [
+      "Authored a literature review and beginner’s guide to causal discovery for incoming researchers.",
+      "Implemented causal inference algorithms in Python and contributed to research on Bayesian causal inference for occupant-centric building operation.",
+    ],
+  },
+];
+
+const projects = [
+  {
+    name: "Autonomous Moving Trash Can",
+    tag: "Computer Vision + Embedded Control",
+    text: "Vision-based object tracking and mobile robot control system using YOLO, OpenCV, STM32 motor control, Bluetooth UART, PWM, and encoder feedback.",
+    link: "https://github.com/jadontsai/MIE438-project",
+  },
+  {
+    name: "Galbraith Memorial Mail Robot",
+    tag: "ROS + Localization",
+    text: "Autonomous TurtleBot3 navigation using Bayesian localization, line-following control, and real-time perception for a color-coded topological map.",
+  },
+  {
+    name: "Wildfire Prevention Rover",
+    tag: "Robotics Prototype",
+    text: "Rover prototype for wildfire risk detection and mitigation, integrating ROS, CAD, 3D printing, sensors, microcontrollers, and power modules.",
+  },
+  {
+    name: "Automatic License Plate Recognition System",
+    tag: "Machine Learning",
+    text: "Customized YOLO-based ALPR system covering dataset collection, labeling, preprocessing, training, validation, optimization, and deployment.",
+    link: "https://github.com/Dawae111/Advanced-ALPR-System",
+  },
+];
+
+const stats = [
+  { value: "4+", label: "research / lab roles" },
+  { value: "8+", label: "robotics & AI projects" },
+  { value: "2028", label: "expected graduation" },
+];
+
+function IconBadge({ label, children }) {
+  return (
+    <span
+      aria-label={label}
+      title={label}
+      className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-cyan-400/15 text-lg text-cyan-200 ring-1 ring-cyan-300/20"
+    >
+      {children}
+    </span>
+  );
+}
+
+function SectionTitle({ icon, title, subtitle }) {
+  return (
+    <div className="mb-8 flex items-start gap-3">
+      <IconBadge label={`${title} icon`}>{icon}</IconBadge>
+      <div>
+        <h2 className="text-3xl font-bold text-white">{title}</h2>
+        {subtitle ? <p className="mt-2 max-w-2xl text-slate-400">{subtitle}</p> : null}
+      </div>
+    </div>
+  );
+}
+
+function runDataChecks() {
+  const checks = [
+    {
+      name: "skills list is not empty",
+      pass: Array.isArray(skills) && skills.length > 0,
+    },
+    {
+      name: "each experience has bullet points",
+      pass: experiences.every((item) => Array.isArray(item.points) && item.points.length > 0),
+    },
+    {
+      name: "linked experiences use valid URLs",
+      pass: experiences
+        .filter((item) => Boolean(item.link))
+        .every((item) => item.link.startsWith("https://")),
+    },
+    {
+      name: "projects include ALPR GitHub link",
+      pass: projects.some((project) => project.name.includes("License Plate") && Boolean(project.link)),
+    },
+    {
+      name: "projects include trash can GitHub link",
+      pass: projects.some((project) => project.name.includes("Trash Can") && Boolean(project.link)),
+    },
+    {
+      name: "project links use valid URLs",
+      pass: projects
+        .filter((project) => Boolean(project.link))
+        .every((project) => project.link.startsWith("https://")),
+    },
+    {
+      name: "stats have labels and values",
+      pass: stats.every((item) => item.value && item.label),
+    },
+  ];
+
+  checks.forEach((check) => {
+    if (!check.pass) {
+      console.error(`Personal website data check failed: ${check.name}`);
+    }
+  });
+
+  return checks;
+}
+
+const dataChecks = runDataChecks();
+
+function scrollToProjects() {
+  const section = document.getElementById("projects");
+  if (section) {
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+export default function PersonalWebsite() {
+  return (
+    <main className="min-h-screen bg-slate-950 text-slate-100">
+      <section className="relative overflow-hidden px-6 py-20 md:px-12 lg:px-24">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.28),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(20,184,166,0.18),transparent_40%)]" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <p className="mb-4 inline-flex items-center rounded-full border border-slate-700 bg-slate-900/70 px-4 py-2 text-sm text-cyan-200">
+              Engineering Science · Robotics · AI
+            </p>
+            <h1 className="text-5xl font-bold tracking-tight md:text-7xl">Chuhan Meng</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+              Undergraduate robotics researcher at the University of Toronto working across multi-agent robotics,
+              diffusion policies, embedded systems, computer vision, and robot learning.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="mailto:chuhan.meng@mail.utoronto.ca"
+                className="inline-flex items-center rounded-2xl bg-cyan-400 px-6 py-2.5 font-medium text-slate-950 hover:bg-cyan-300"
+              >
+                <span className="mr-2" aria-hidden="true">✉</span> Contact Me
+              </a>
+              <Button
+                type="button"
+                onClick={scrollToProjects}
+                variant="outline"
+                className="cursor-pointer rounded-2xl border-slate-600 bg-slate-900/40 px-6 text-slate-100 hover:bg-slate-800"
+              >
+                <span className="mr-2" aria-hidden="true">▣</span> View Projects
+              </Button>
+            </div>
+
+            <div className="mt-10 grid max-w-xl gap-4 sm:grid-cols-3">
+              {stats.map((item) => (
+                <div key={item.label} className="rounded-3xl border border-slate-800 bg-slate-900/60 p-5">
+                  <p className="text-3xl font-bold text-cyan-200">{item.value}</p>
+                  <p className="mt-1 text-sm text-slate-400">{item.label}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }}>
+            <Card className="rounded-3xl border-slate-800 bg-slate-900/70 shadow-2xl shadow-cyan-950/30 backdrop-blur">
+              <CardContent className="p-8">
+                <div className="mb-6 flex items-center gap-3">
+                  <IconBadge label="robotics icon">🤖</IconBadge>
+                  <div>
+                    <h2 className="text-xl font-semibold text-white">Research Focus</h2>
+                    <p className="text-sm text-slate-400">Robotics, AI, and embodied decision-making</p>
+                  </div>
+                </div>
+                <div className="space-y-4 text-slate-300">
+                  <p>Multi-agent robotic manipulation with temporal logic constraints.</p>
+                  <p>Diffusion-policy-based robot learning and synchronized motion planning.</p>
+                  <p>Computer vision systems for perception, tracking, and autonomous control.</p>
+                </div>
+                <div className="mt-8 grid gap-3 text-sm text-slate-300">
+                  <div className="flex items-center gap-2"><span aria-hidden="true">✉</span> chuhan.meng@mail.utoronto.ca</div>
+                  <div className="flex items-center gap-2"><span aria-hidden="true">⌖</span> Toronto, Canada</div>
+                  <div className="flex items-center gap-2"><span aria-hidden="true">🎓</span> University of Toronto, Engineering Science</div>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="px-6 py-14 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-6xl">
+          <SectionTitle
+            icon="🧠"
+            title="Skills"
+            subtitle="A practical toolkit for robot learning, embedded systems, perception, and technical research."
+          />
+          <div className="flex flex-wrap gap-3">
+            {skills.map((skill) => (
+              <span key={skill} className="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-14 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-6xl">
+          <SectionTitle
+            icon="⚙"
+            title="Research Experience"
+            subtitle="Research across assistive robotics, multi-agent robot learning, temporal logic, and causal analysis."
+          />
+          <div className="grid gap-5">
+            {experiences.map((item) => (
+              <Card
+                key={`${item.role}-${item.org}-${item.time}`}
+                className={`rounded-3xl border-slate-800 bg-slate-900/75 ${item.link ? "transition hover:border-cyan-400/60 hover:bg-slate-900" : ""}`}
+              >
+                <CardContent className="p-6">
+                  <div className="flex flex-col justify-between gap-2 md:flex-row md:items-start">
+                    <div>
+                      <h3 className="text-xl font-semibold text-white">{item.role} · {item.org}</h3>
+                      {item.link ? (
+                        <a
+                          href={item.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex items-center rounded-md text-cyan-200 underline decoration-cyan-300/50 underline-offset-4 hover:text-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                        >
+                          {item.title} <span className="ml-1" aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <p className="mt-1 text-cyan-200">{item.title}</p>
+                      )}
+                    </div>
+                    <p className="text-sm text-slate-400">{item.time}</p>
+                  </div>
+                  <ul className="mt-4 space-y-2 text-slate-300">
+                    {item.points.map((point) => (
+                      <li key={point} className="leading-7">• {point}</li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" className="px-6 py-14 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-6xl">
+          <SectionTitle
+            icon="🚀"
+            title="Selected Projects"
+            subtitle="Hands-on robotics and AI systems built through research, coursework, and team-based engineering design."
+          />
+          <div className="grid gap-5 md:grid-cols-2">
+            {projects.map((project) => (
+              <Card
+                key={project.name}
+                className={`rounded-3xl border-slate-800 bg-slate-900/75 transition hover:-translate-y-1 hover:bg-slate-900 ${project.link ? "hover:border-cyan-400/60" : ""}`}
+              >
+                <CardContent className="p-6">
+                  <p className="mb-3 text-sm font-medium text-cyan-200">{project.tag}</p>
+                  <h3 className="text-xl font-semibold text-white">{project.name}</h3>
+                  <p className="mt-3 leading-7 text-slate-300">{project.text}</p>
+                  {project.link ? (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center rounded-md text-sm text-cyan-300 underline decoration-cyan-300/50 underline-offset-4 hover:text-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                    >
+                      GitHub <span className="ml-1" aria-hidden="true">↗</span>
+                    </a>
+                  ) : null}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-8 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-6xl rounded-3xl border border-slate-800 bg-slate-900/60 p-6 text-sm text-slate-400">
+          <p className="font-medium text-slate-300">Developer checks</p>
+          <p className="mt-2">
+            {dataChecks.filter((check) => check.pass).length}/{dataChecks.length} data checks passed.
+          </p>
+        </div>
+      </section>
+
+      <footer className="border-t border-slate-800 px-6 py-10 text-center text-sm text-slate-500">
+        <p>© 2026 Chuhan Meng. Built for robotics research, AI engineering, and technical collaboration.</p>
+      </footer>
+    </main>
+  );
+}
